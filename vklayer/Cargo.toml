@@ -1,0 +1,11 @@
+[package]
+name = "hyperlens-vklayer"
+version = "0.1.0"
+edition = "2024"
+description = "A Vulkan layer hyperlens loads into virglrenderer's render server: fence waits that wake on time on NVIDIA"
+license = "MIT"
+repository = "https://github.com/tmpleos/hyperlens"
+
+[lib]
+name = "hyperlens_vklayer"
+crate-type = ["cdylib"]

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 300" width="980" height="300" role="img" aria-label="Guest physical address space: 3 GiB of RAM from 0, then the framebuffer at 0xd0000000, PCI BARs from 0xe0000000 and the IOAPIC, then the rest of RAM from 4 GiB">
+<style>
+.bg{fill:#0d1117}text{font-family:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;font-size:13px;fill:#c9d1d9}
+.h{font-size:14px;font-weight:600;fill:#e6edf3}.m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace;font-size:12px;fill:#79c0ff}
+.d{fill:#8b949e;font-size:12px}
+.ram{fill:#161b22;stroke:#56d4dd}.fb{fill:#161b22;stroke:#e3b341}.pci{fill:#161b22;stroke:#d2a8ff}.hole{fill:#0d1117;stroke:#30363d;stroke-dasharray:5 4}
+</style>
+<rect class="bg" width="980" height="300" rx="8"/>
+<text class="h" x="24" y="38">Guest physical address space</text>
+<text class="d" x="24" y="58">RAM is one host mapping; the hole between 3 and 4 GiB holds the devices, and an access spanning it is refused</text>
+
+<rect class="ram" x="24" y="90" width="420" height="96" rx="6"/>
+<text class="h" x="40" y="120">RAM, low</text><text class="d" x="40" y="140">first 3 GiB</text><text class="d" x="40" y="160">KVM slot + e820 entry</text>
+<rect class="fb" x="444" y="90" width="110" height="96" rx="6"/>
+<text class="h" x="458" y="120">Screen</text><text class="d" x="458" y="140">framebuffer</text><text class="d" x="458" y="160">own slot</text>
+<rect class="pci" x="554" y="90" width="200" height="96" rx="6"/>
+<text class="h" x="568" y="120">PCI BARs, IOAPIC</text><text class="d" x="568" y="140">virtio devices, MSI-X</text><text class="d" x="568" y="160">placed like firmware would</text>
+<rect class="hole" x="754" y="90" width="40" height="96" rx="0"/>
+<rect class="ram" x="794" y="90" width="162" height="96" rx="6"/>
+<text class="h" x="808" y="120">RAM, high</text><text class="d" x="808" y="140">the rest, from</text><text class="d" x="808" y="160">4 GiB up</text>
+
+<g class="m"><text x="24" y="212">0x0</text><text x="444" y="212" text-anchor="start">0xd0000000</text><text x="554" y="212">0xe0000000</text><text x="794" y="212">4 GiB</text></g>
+<path d="M24 190v8M444 190v8M554 190v8M794 190v8" stroke="#6e7681"/>
+
+<rect x="24" y="236" width="932" height="44" rx="6" fill="#161b22" stroke="#30363d"/>
+<text class="d" x="40" y="255">Write watches and the seal split these slots further: protected pages become read-only slots, so a guest write exits to hyperlens</text>
+<text class="d" x="40" y="271">while the guest's own page tables stay untouched.</text>
+</svg>

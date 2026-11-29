@@ -1,0 +1,20 @@
+[package]
+name = "hyperlens"
+version = "0.1.0"
+edition = "2024"
+description = "A KVM hypervisor for debugging a running Linux guest from the outside"
+license = "MIT"
+repository = "https://github.com/tmpleos/hyperlens"
+
+[workspace]
+members = ["vklayer"]
+default-members = [".", "vklayer"]
+
+[dependencies]
+kvm-bindings = { version = "0.14.2", features = ["fam-wrappers"] }
+kvm-ioctls = "0.25.1"
+libc = "0.2.191"
+vmm-sys-util = "0.15.0"
+thiserror = "2.0.21"
+winit = "0.30.13"
+softbuffer = "0.4.8"
